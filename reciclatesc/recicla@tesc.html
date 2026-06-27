@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recicl@tesc — Reciclagem Tecnológica de São Carlos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === VARIÁVEIS DE DESIGN === */
+        :root {
+            --bg-main: #0b0f17;      /* Fundo escuro premium */
+            --bg-card: #161c2a;      /* Fundo dos blocos interativos */
+            --primary: #00e676;      /* Verde neon tecnológico / Sustentável */
+            --accent: #00b0ff;       /* Azul digital para links/tecnologia */
+            --text-main: #f3f4f6;    /* Texto claro de alta legibilidade */
+            --text-muted: #9ca3af;   /* Texto secundário cinza */
+            --glass: rgba(22, 28, 42, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === BARRA DE NAVEGAÇÃO (GLASSMORPHISM) === */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            max-height: 50px;
+            display: block;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav li {
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav li:hover, nav li.active {
+            color: var(--primary);
+        }
+
+        nav li.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* === CONTAINER PRINCIPAL === */
+        main {
+            max-width: 1200px;
+            margin: 120px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        /* === SEÇÃO HERO / APRESENTAÇÃO === */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--primary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* === ABAS DINÂMICAS (CONTEÚDO) === */
+        .tab-content {
+            display: none;
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* === GRID DE SERVIÇOS / PILARES === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 230, 118, 0.3);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card.cta-card {
+            background: linear-gradient(135deg, #161c2a 0%, #0d2a20 100%);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+        }
+
+        .email-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px dashed var(--primary);
+        }
+
+        /* === MULTIMÍDIA / VÍDEO INSTITUCIONAL === */
+        .video-section {
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* === BLOCOS DE CONTEÚDO / CAIXAS GERAIS === */
+        .about-box {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .about-box p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* === SEÇÃO FOTOS PADRONIZADAS === */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #0b0f17;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            aspect-ratio: 4 / 3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(11, 15, 23, 0.9));
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        /* === FORMULÁRIO DE CONTATO === */
+        .contact-form {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px 0;
+        }
+
+        .contact-form input, .contact-form textarea {
+            background: #0b0f17;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .contact-form button {
+            background: var(--primary);
+            color: var(--bg-main);
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .contact-form button:hover { opacity: 0.9; }
+
+        /* === ESTILOS DA ÁREA DE LOGIN INTERNA === */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .login-card {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .login-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* === RODAPÉ === */
+        footer {
+            margin-top: 100px;
+            background-color: #06090e;
+            padding: 60px 5% 40px 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h4 {
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* === BOTÃO WHATSAPP === */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 9999;
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* === ANIMAÇÕES === */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav ul { gap: 15px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo Recicl@tesc">
+        </div>
+        <nav>
+            <ul id="main-menu">
+                <li class="active" data-target="home">Início / Serviços</li>
+                <li data-target="about">Quem Somos</li>
+                <li data-target="events">Eventos</li>
+                <li data-target="news">Notícias</li>
+                <li data-target="photos">Fotos</li>
+                <li data-target="contact">Contato</li>
+                <li id="adminBtn" data-target="login" style="color: var(--accent); font-weight: bold;"><i class="fa-solid fa-lock"></i> Área Restrita</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="tab-content active">
+            <div class="hero">
+                <p>Reciclagem Tecnológica de São Carlos</p>
+                <h2>Inclusão Digital e Sustentabilidade</h2>
+            </div>
+
+            <div id="painelControle" style="display: none; background: linear-gradient(135deg, #161c2a 0%, #0c2030 100%); padding: 30px; border-radius: 16px; margin-bottom: 40px; border: 1px dashed var(--primary); animation: fadeIn 0.5s ease;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fa-solid fa-screwdriver-wrench"></i> Painel Administrativo Ativo</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px;">Você está autenticado como Desenvolvedor/Funcionário. Use as ferramentas rápidas abaixo para atualizar o site:</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button id="btnNovaNoticia" style="background: var(--primary); color: var(--bg-main); border:none; padding: 12px 20px; font-weight:bold; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-plus"></i> Nova Notícia</button>
+                    <button id="btnAdicionarFoto" style="background: var(--accent); color: white; border:none; padding: 12px 20px; font-weight:bold; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-image"></i> Adicionar Foto</button>
+                    <button id="btnModoDelecao" style="background: #ff3333; color: white; border:none; padding: 12px 20px; font-weight:bold; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-trash"></i> Modo Deleção</button>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Inclusão Digital</h3>
+                    <p>O termo "inclusão digital", de tão usado, já se tornou um jargão. É comum ver empresas e governos falando em dar acesso à tecnologia, mas transformamos isso em realidade devolvendo equipamentos prontos para uso social.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-recycle"></i></div>
+                    <h3>Metareciclagem</h3>
+                    <p>O termo começou a ser usado no Brasil em 2002 em uma rede auto-organizada através da internet. Ao fim daquele ano, focado em desconstruir, consertar e repensar o uso do lixo eletrônico de forma colaborativa.</p>
+                </div>
+
+                <div class="card cta-card">
+                    <div class="icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>Como Doar</h3>
+                    <p>Para doar equipamentos de informática, envie uma mensagem direta com a palavra <strong>"Doação"</strong> no assunto para o nosso endereço oficial:</p>
+                    <a href="mailto:reciclatesc@gmail.com" class="email-link">reciclatesc@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="video-section">
+                <h3>Conheça nosso projeto em vídeo</h3>
+                <p>Assista ao mini-documentário institucional do Recicl@tesc e veja o impacto das ações na comunidade.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/jGgpQ_weNjw?rel=0" title="Reciclagem Tecnológica de São Carlos" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="tab-content">
+            <div class="hero">
+                <h2>Nossa História</h2>
+            </div>
+            <div class="about-box">
+                <p>O Recicl@tesc é um projeto de reciclagem tecnológica que tem como objetivo receber e reciclar equipamentos de informática que possibilitará a inclusão digital e social através da reutilização destes equipamentos que estariam destinados à sucata.</p>
+                <p>Outra preocupação é o aspect ambiental, pois os equipamentos que não forem reciclados serão desmanufaturados e seus componentes terão a devida destinação ecológica.</p>
+                <p>Esse projeto traz uma inovação principalmente para a cidade de São Carlos, conhecida nacionalmente como Capital da Tecnologia, pois o descarte do lixo eletrônico é um caso ainda com poucas soluções. O Recicl@tesc contribui com esse problema e promove o Desenvolvimento Local.</p>
+            </div>
+        </section>
+
+        <section id="events" class="tab-content">
+            <div class="hero">
+                <h2>Eventos Históricos</h2>
+            </div>
+            <div class="about-box">
+                <h3>Feira da Sucata e da Barganha</h3>
+                <p style="color: var(--primary); font-size: 0.9rem; margin-top: 5px;">Ações Consolidadas desde 2009</p>
+                <br>
+                <p>A Feira da Sucata e da Barganha é um evento pautado no princípio dos “3Rs” da Agenda 21 (redução, reutilização e reciclagem). O projeto documenta e participa ativamente de feiras ecológicas locais promovendo a conscientização da comunidade acadêmica e civil de São Carlos.</p>
+            </div>
+        </section>
+
+        <section id="news" class="tab-content">
+            <div class="hero">
+                <h2>Mural de Notícias</h2>
+                <p>Fique por dentro das últimas atualizações e novidades</p>
+            </div>
+            <div id="noticiasContainer">
+                </div>
+        </section>
+
+        <section id="photos" class="tab-content">
+            <div class="hero">
+                <h2>Galeria de Fotos</h2>
+            </div>
+            <div class="about-box">
+                <p style="margin-bottom: 25px;">Registros fotográficos reais de nossas triagens, doações e ações do projeto Recicl@tesc.</p>
+
+                <div class="gallery-grid">
+                    <div id="fotosDinamicasContainer" style="display: contents;"></div>
+
+                    <div class="gallery-item">
+                        <img src="reciclatesc_800.jpg" alt="Equipe Reciclatesc">
+                        <div class="gallery-caption">Equipe Recicl@tesc</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image 3.jpg" alt="Triagem e Computadores">
+                        <div class="gallery-caption">Oficina e Processamento</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMG-20190321-WA0003.jpg" alt="Hardware e Pecas">
+                        <div class="gallery-caption">Manutenção de Monitores</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMG-20190321-WA0004.jpg" alt="Estoque Eletrônico">
+                        <div class="gallery-caption">Estoque de Descarte Ecológico</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="tab-content">
+            <div class="hero">
+                <h2>Fale Conosco</h2>
+            </div>
+            <div class="about-box">
+                <p>Preencha os campos abaixo para nos enviar um e-mail direto:</p>
+                <form class="contact-form" id="emailForm">
+                    <input type="text" id="formName" placeholder="Seu Nome" required>
+                    <input type="email" id="formEmail" placeholder="Seu E-mail" required>
+                    <textarea id="formMessage" placeholder="Sua Mensagem..." rows="5" required></textarea>
+                    <button type="submit">Enviar Mensagem por E-mail</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="login" class="tab-content">
+            <div class="hero">
+                <h2>Autenticação Restrita</h2>
+            </div>
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Acesso Administrativo</h3>
+                    <p>Espaço reservado exclusivamente para o Desenvolvedor, Dono ou Funcionários da Recicl@tesc.</p>
+                    <form id="loginForm" class="contact-form" style="max-width: 100%; margin: 0;">
+                        <input type="email" id="adminEmail" placeholder="E-mail Credenciado" required>
+                        <input type="password" id="adminPassword" placeholder="Sua Senha" required>
+                        <button type="submit" style="width: 100%; margin-top: 10px;">Validar Credenciais</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Recicl@tesc</h4>
+                <p>Projeto de Metareciclagem e Inclusão Digital em São Carlos - SP.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Instituição Parceira</h4>
+                <p><strong>Buffet Nosso Lar:</strong> Especializado em festas, casamentos e comemorações socioculturais.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Trabalho Pedagógico</h4>
+                <p>Realizado através da participação em ações coletivas planejadas para o desenvolvimento local.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © 2026 Recicl@tesc. Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/551633779800?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20doações." class="whatsapp-btn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const menuItems = document.querySelectorAll('#main-menu li');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                menuItems.forEach(i => i.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                item.classList.add('active');
+                const targetId = item.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const message = document.getElementById('formMessage').value;
+
+            const businessEmail = 'reciclatesc@gmail.com';
+            const subject = encodeURIComponent('Contato via Site - Recicl@tesc (' + name + ')');
+            const emailBody = encodeURIComponent('Nome: ' + name + '\nE-mail: ' + email + '\n\nMensagem:\n' + message);
+
+            window.location.href = 'mailto:' + businessEmail + '?subject=' + subject + '&body=' + emailBody;
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+        // ADICIONADOS O deleteDoc E O doc PARA A LOGO DE DELEÇÃO FUNCIONAR
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAFZM874YUYq58f4iwBSxWsWF7XMRruRHs",
+            authDomain: "recicltesc.firebaseapp.com",
+            projectId: "recicltesc",
+            storageBucket: "recicltesc.firebasestorage.app",
+            messagingSenderId: "681700297138",
+            appId: "1:681700297138:web:eeb8dc090e6ae2e50a7cab",
+            measurementId: "G-RN0WFMCSEL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Variáveis de controle de estado interno
+        let userLogado = false;
+        let modoDelecaoAtivo = false;
+        let noticiasLocais = [];
+        let fotosLocais = [];
+
+        // Processa o login interno do funcionário
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            signInWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                alert("Acesso Autorizado! Bem-vindo de volta.");
+                document.querySelector('[data-target="home"]').click();
+            })
+            .catch((error) => {
+                alert("Acesso negado! Verifique as credenciais de funcionário.");
+                console.error("Erro Firebase:", error.message);
+            });
+        });
+
+        // Monitor ativo de estado de login
+        onAuthStateChanged(auth, (user) => {
+            const painel = document.getElementById('painelControle');
+            const adminBtn = document.getElementById('adminBtn');
+
+            if (user) {
+                userLogado = true;
+                painel.style.display = 'block';
+                adminBtn.innerHTML = `<i class="fa-solid fa-door-open" style="color:#ff3333;"></i> Desconectar`;
+                adminBtn.style.color = '#ff3333';
+
+                adminBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    signOut(auth).then(() => {
+                        alert("Sessão encerrada.");
+                        window.location.reload();
+                    });
+                };
+            } else {
+                userLogado = false;
+                modoDelecaoAtivo = false;
+                painel.style.display = 'none';
+                adminBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Área Restrita`;
+                adminBtn.style.color = 'var(--accent)';
+                adminBtn.onclick = null;
+            }
+            renderizarNoticias();
+            renderizarFotos();
+        });
+
+        // Alternador do Modo Deleção
+        document.getElementById('btnModoDelecao').addEventListener('click', () => {
+            modoDelecaoAtivo = !modoDelecaoAtivo;
+            const btn = document.getElementById('btnModoDelecao');
+            if (modoDelecaoAtivo) {
+                btn.style.background = "#ffbb00";
+                btn.innerHTML = `<i class="fa-solid fa-toggle-on"></i> Deleção Ativa`;
+            } else {
+                btn.style.background = "#ff3333";
+                btn.innerHTML = `<i class="fa-solid fa-trash"></i> Modo Deleção`;
+            }
+            renderizarNoticias();
+            renderizarFotos();
+        });
+
+        // 1. Ação do Botão "Nova Notícia"
+        document.getElementById('btnNovaNoticia').addEventListener('click', async () => {
+            const titulo = prompt("Digite o título da nova notícia:");
+            if (!titulo) return;
+            const texto = prompt("Digite o texto completo da notícia:");
+            if (!texto) return;
+
+            try {
+                await addDoc(collection(db, "noticias"), {
+                    titulo: titulo,
+                    texto: texto,
+                    dataCriacao: new Date()
+                });
+                alert("Notícia publicada com sucesso no Mural!");
+            } catch (error) {
+                alert("Erro ao salvar notícia no Firestore.");
+                console.error(error);
+            }
+        });
+
+        // 2. Ação do Botão "Adicionar Foto"
+        document.getElementById('btnAdicionarFoto').addEventListener('click', async () => {
+            const url = prompt("Cole a URL (o link de internet) da foto:");
+            if (!url) return;
+            const legenda = prompt("Digite uma legenda para a foto:");
+            if (!legenda) return;
+
+            try {
+                await addDoc(collection(db, "fotos"), {
+                    url: url,
+                    legenda: legenda,
+                    dataCriacao: new Date()
+                });
+                alert("Foto adicionada com sucesso à Galeria!");
+            } catch (error) {
+                alert("Erro ao salvar foto no Firestore.");
+                console.error(error);
+            }
+        });
+
+        // 3. Monitor em tempo real para carregar e salvar dados das Notícias
+        const qNoticias = query(collection(db, "noticias"), orderBy("dataCriacao", "desc"));
+        onSnapshot(qNoticias, (snapshot) => {
+            noticiasLocais = [];
+            snapshot.forEach((doc) => {
+                noticiasLocais.push({ id: doc.id, ...doc.data() });
+            });
+            renderizarNoticias();
+        });
+
+        // Função que renderiza as notícias em tela
+        function renderizarNoticias() {
+            const container = document.getElementById('noticiasContainer');
+            
+            if (noticiasLocais.length === 0) {
+                container.innerHTML = `
+                    <div class="about-box" style="text-align: center; padding: 60px 20px;">
+                        <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 20px;"><i class="fa-regular fa-newspaper"></i></div>
+                        <h3>Nenhuma notícia publicada ainda</h3>
+                        <p style="max-width: 500px; margin: 10px auto; font-size: 1rem;">Este espaço está pronto e configurado. Funcionários logados poderão alimentar novidades diretamente daqui no futuro.</p>
+                    </div>`;
+            } else {
+                container.innerHTML = "";
+                noticiasLocais.forEach((dados) => {
+                    const dataFormatada = dados.dataCriacao ? new Date(dados.dataCriacao.seconds * 1000).toLocaleDateString('pt-BR') : new Date().toLocaleDateString('pt-BR');
+                    
+                    let botaoDeletarHTML = "";
+                    if (userLogado && modoDelecaoAtivo) {
+                        botaoDeletarHTML = `<button class="btn-deletar-noticia" data-id="${dados.id}" style="background:#ff3333; color:white; border:none; padding:6px 12px; font-weight:bold; border-radius:6px; cursor:pointer; float:right;"><i class="fa-solid fa-trash-can"></i> Excluir</button>`;
+                    }
+
+                    container.innerHTML += `
+                        <div class="about-box" style="margin-bottom: 20px; overflow: hidden; position: relative;">
+                            ${botaoDeletarHTML}
+                            <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 8px;">${dados.titulo}</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;"><i class="fa-regular fa-calendar-days"></i> Postado em: ${dataFormatada}</p>
+                            <p style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">${dados.texto}</p>
+                        </div>`;
+                });
+
+                // Cria o evento de clique nos botões de exclusão criados
+                document.querySelectorAll('.btn-deletar-noticia').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const id = e.target.getAttribute('data-id') || e.target.closest('button').getAttribute('data-id');
+                        if (confirm("Deseja realmente apagar esta notícia permanentemente do mural?")) {
+                            try {
+                                await deleteDoc(doc(db, "noticias", id));
+                                alert("Notícia deletada com sucesso!");
+                            } catch (error) {
+                                alert("Erro ao deletar.");
+                                console.error(error);
+                            }
+                        }
+                    });
+                });
+            }
+        }
+
+        // 4. Monitor em tempo real para carregar e salvar dados das Fotos
+        const qFotos = query(collection(db, "fotos"), orderBy("dataCriacao", "desc"));
+        onSnapshot(qFotos, (snapshot) => {
+            fotosLocais = [];
+            snapshot.forEach((doc) => {
+                fotosLocais.push({ id: doc.id, ...doc.data() });
+            });
+            renderizarFotos();
+        });
+
+        // Função que renderiza as fotos dinâmicas na galeria
+        function renderizarFotos() {
+            const container = document.getElementById('fotosDinamicasContainer');
+            container.innerHTML = "";
+            
+            fotosLocais.forEach((dados) => {
+                let botaoDeletarFotoHTML = "";
+                if (userLogado && modoDelecaoAtivo) {
+                    botaoDeletarFotoHTML = `<button class="btn-deletar-foto" data-id="${dados.id}" style="position: absolute; top: 10px; right: 10px; background: rgba(255, 51, 51, 0.9); color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; z-index: 10;"><i class="fa-solid fa-trash-can"></i></button>`;
+                }
+
+                container.innerHTML += `
+                    <div class="gallery-item" style="position: relative;">
+                        ${botaoDeletarFotoHTML}
+                        <img src="${dados.url}" alt="${dados.legenda}">
+                        <div class="gallery-caption">${dados.legenda}</div>
+                    </div>`;
+            });
+
+            // Cria o evento de clique nos botões de exclusão de fotos criados
+            document.querySelectorAll('.btn-deletar-foto').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const id = e.target.getAttribute('data-id') || e.target.closest('button').getAttribute('data-id');
+                    if (confirm("Deseja realmente remover esta foto da galeria?")) {
+                        try {
+                            await deleteDoc(doc(db, "fotos", id));
+                            alert("Foto removida com sucesso!");
+                        } catch (error) {
+                            alert("Erro ao remover.");
+                            console.error(error);
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
